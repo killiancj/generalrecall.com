@@ -43,7 +43,6 @@ h1 span{display:block;color:#fff;font-size:.66em}
 .isles img:nth-child(3){width:88%;left:6%;bottom:0}
 @keyframes bob{to{translate:0 -12px}}
 
-form[hidden]{display:none}
 form{background:#fff4dc;color:#3a2242;border-radius:26px;border-bottom:8px solid #e3b98a;padding:20px;max-width:480px}
 form label{display:block;font-weight:600}
 form div{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
@@ -103,12 +102,12 @@ footer p{color:#e6d5ee}
   <div>
     <h1>Crime <span>Through Time</span></h1>
     <p class="lead">The idle game about stealing all of history. Coming to iPhone and Android.</p>
-    <form id="join" novalidate>
+    <form id="join" action="https://app.kit.com/forms/10408198/subscriptions" method="post" novalidate>
       <label for="email">Hear about it when it's out</label>
-      <div><input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com"><button>Tell me</button></div>
-      <label class="tick" for="early"><input type="checkbox" id="early" name="early"> I'd like to try it early, too</label>
+      <div><input type="email" id="email" name="email_address" autocomplete="email" placeholder="you@example.com"><button>Tell me</button></div>
+      <label class="tick" for="early"><input type="checkbox" id="early" name="fields[early]" value="yes"> I'd like to try it early, too</label>
       <output id="said" for="email" role="status"></output>
-      <small>One email on launch day, and you can leave the list any time. Under 16? Ask a grown-up to sign up.</small>
+      <small>One email on launch day, and you can leave the list any time. Kit keeps the list for us. Under 16? Ask a grown-up to sign up.</small>
     </form>
   </div>
   <div class="isles">
@@ -158,25 +157,23 @@ const towns = [
   ["The future", "A floating town of the future with domes, a giant clock and the Moon on a stand", [["Clone Rental", "One worker, six jobs. He gets along with himself."], ["The Teleporter Toll", "You arrive. So does your bag. Trousers are extra."], ["Steal the Moon", "Nobody will notice. We left a balloon."]]]]
 $("towns").innerHTML = towns.map(([name, alt, jobs], k) => `<section class="town t${k}"><div><img src="town${k}.webp" width="900" height="${[695, 708, 663, 782, 772][k]}" loading="lazy" alt="${alt}"><div><h2>${name}</h2><ul>${jobs.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ul></div></div></section>`).join("")
 
-// The number of the form at Kit (kit.com), which keeps the list. Empty: nothing is sent or kept, and on the real address the box is not shown.
-const LIST = ""
-if (!LIST && location.hostname.endsWith("generalrecall.com")) {
-  $("join").hidden = true
-  document.querySelector(".go").href = "#videos"
-  document.querySelector(".go").textContent = "Watch them do it"
-}
+// The list is kept by Kit (kit.com). Only the real address sends anything.
+const live = location.hostname.endsWith("generalrecall.com")
 $("join").addEventListener("submit", ev => {
   ev.preventDefault()
+  $("said").style.color = ""
   const ok = $("email").value.trim() && $("email").checkValidity()
-  $("said").textContent = !ok ? "That email doesn't look quite right." : LIST ? "One moment..." : "This is only a preview, so your email was not saved."
+  $("said").textContent = !ok ? "That email doesn't look quite right." : live ? "One moment..." : "This is only a preview, so your email was not saved."
   if (!ok) return $("email").focus()
-  if (!LIST) return
-  const f = new FormData()
-  f.append("email_address", $("email").value.trim())
-  if ($("early").checked) f.append("fields[early]", "yes")
-  fetch(`https://app.kit.com/forms/${LIST}/subscriptions`, {method: "POST", body: f, headers: {Accept: "application/json"}})
-    .then(a => { if (!a.ok) throw 0; $("said").textContent = "Thank you! Check your inbox to confirm."; $("join").reset() })
-    .catch(() => $("said").textContent = "That didn't work. Please try again in a minute.")
+  if (!live) return
+  const f = $("join")
+  fetch(f.action, {method: "POST", body: new FormData(f), headers: {Accept: "application/json"}}).then(a => a.json()).then(a => {
+    if (a.status === "quarantined" && a.url) return location.href = a.url // Kit wants to see that this is a person
+    if (a.status !== "success") return $("said").textContent = "That didn't work. Please check your email and try again."
+    $("said").style.color = "#2c6a22"
+    $("said").textContent = "Almost there! Tap the link in the email we just sent you."
+    f.reset()
+  }).catch(() => f.submit()) // no answer we can read: let Kit's own page take over
 })
 }
 </script>
