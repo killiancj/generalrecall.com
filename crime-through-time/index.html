@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crime Through Time</title>
+<link rel="canonical" href="https://generalrecall.com/crime-through-time/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Crime Through Time">
+<meta property="og:description" content="A funny idle game about stealing all of history. Coming to iPhone and Android.">
+<meta property="og:image" content="https://generalrecall.com/crime-through-time/card.jpg">
+<meta property="og:url" content="https://generalrecall.com/crime-through-time/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A funny idle game about stealing all of history. Coming to iPhone and Android.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Fredoka;src:url(fredoka.woff2);font-weight:300 700}
+@font-face{font-family:Rome;src:url(title_rome.woff2)}
+@font-face{font-family:Japan;src:url(title_japan.woff2)}
+@font-face{font-family:City;src:url(title_city.woff2)}
+@font-face{font-family:Future;src:url(title_future.woff2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:#7b3fa0;color:#fff;font:500 17px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
+section,footer{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+section>*,footer>*{max-width:1180px;margin-inline:auto}
+h1,h2,p{margin:0}
+h2{font:600 clamp(32px,5vw,50px)/1.05 Fredoka,sans-serif;text-wrap:balance}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:4px solid #ffd24a;outline-offset:3px}
+
+.hero{padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(28px,4vw,56px)}
+.hero>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 40px;align-items:center}
+h1{font:400 clamp(56px,19vw,92px)/.98 Rome,Fredoka,fantasy;color:#ffd24a;paint-order:stroke;-webkit-text-stroke:14px #3a2242;stroke-linejoin:round;transform:rotate(-2deg);margin-bottom:20px}
+h1 span{display:block;color:#fff;font-size:.66em}
+.lead{font-size:clamp(20px,2.3vw,26px);line-height:1.3;max-width:24em;margin-bottom:22px}
+.isles{position:relative;aspect-ratio:1/.9}
+.isles img{position:absolute;animation:bob 7s ease-in-out infinite alternate}
+.isles img:nth-child(1){width:50%;left:0;top:5%;animation-duration:9s}
+.isles img:nth-child(2){width:50%;right:0;top:0;animation-duration:8s}
+.isles img:nth-child(3){width:88%;left:6%;bottom:0}
+@keyframes bob{to{translate:0 -12px}}
+
+form{background:#fff4dc;color:#3a2242;border-radius:26px;border-bottom:8px solid #e3b98a;padding:20px;max-width:480px}
+form label{display:block;font-weight:600}
+form div{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+input[type=email]{flex:1 1 200px;height:54px;border:3px solid #3a2242;border-radius:16px;padding:0 14px;background:#fff;color:#3a2242;font:500 17px Fredoka,sans-serif}
+button,.go{display:inline-block;min-height:54px;border:0;border-radius:16px;background:#3f8f3a;color:#fff;font:600 18px/1.2 Fredoka,sans-serif;padding:16px 20px;box-shadow:0 5px 0 #2b6628;text-decoration:none;cursor:pointer}
+button:active,.go:active{transform:translateY(4px);box-shadow:0 1px 0 #2b6628}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}
+.tick input{width:24px;height:24px;flex:none;accent-color:#3f8f3a}
+form small{display:block;font-size:14px;line-height:1.4;color:#6b4a72}
+output{display:block;font-weight:600;color:#a33120}
+output:not(:empty){margin:4px 0 8px}
+
+.films{background:#ffd24a;color:#3a2242}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+figure{margin:0}
+video{display:block;width:100%;aspect-ratio:9/16;border-radius:26px;background:#3a2242;border:6px solid #3a2242}
+figcaption{font-size:20px;font-weight:600;padding:12px 4px 0;line-height:1.25}
+
+.town>div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 48px;align-items:center}
+.town{padding-block:clamp(24px,3vw,44px)}
+.town:nth-of-type(even) img{order:2}
+.town h2{font-weight:400;font-size:clamp(38px,6vw,64px);margin-bottom:14px}
+.town ul{list-style:none;margin:0;padding:0;font-size:18px}
+.town li{padding:9px 0;border-top:2px solid color-mix(in srgb,currentColor 25%,transparent);line-height:1.35}
+.town b{font-weight:600;display:block}
+.t0{background:#f6cf8c;color:#4a3126}.t0 h2{font-family:Rome,fantasy}
+.t1{background:#fbc3d0;color:#2f3358}.t1 h2{font-family:Japan,fantasy}
+.t2{background:#2d2836;color:#fbeccb}.t2 h2{font-family:City,fantasy;color:#f2c45f}
+.t3{background:#bfe0ff;color:#1f2f46}.t3 h2{font-weight:600}
+.t4{background:#ff9f4a;color:#12343c}.t4 h2{font-family:Future,fantasy}
+
+.how{background:#fff4dc;color:#3a2242}
+.step{display:flex;gap:16px;align-items:center}
+.step img{width:92px;flex:none;padding:12px;border-radius:22px;background:#ffd58a;image-rendering:pixelated}
+.step b{display:block;font-size:21px;font-weight:600;line-height:1.2}
+.fair{margin-top:40px;font-size:clamp(20px,2.4vw,26px);line-height:1.35;font-weight:600;color:#7b3fa0;max-width:34em;margin-left:max(0px,calc((100% - 1180px)/2))}
+
+.last{text-align:center;padding-bottom:0;overflow:hidden}
+.last h2{margin-bottom:22px}
+.last img{width:min(620px,96%);margin:26px auto -7%}
+footer{background:#3a2242;font-size:15px;padding-block:26px;position:relative}
+footer p{color:#e6d5ee}
+
+@media(max-width:760px){
+.hero>div,.town>div{grid-template-columns:minmax(0,1fr)}
+.town:nth-of-type(even) img{order:0}
+.town img{width:92%;margin-inline:auto}
+.row.v{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+.v figure{flex:0 0 74%;scroll-snap-align:center}
+.row{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.isles img{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="hero"><div>
+  <div>
+    <h1>Crime <span>Through Time</span></h1>
+    <p class="lead">The idle game about stealing all of history. Coming to iPhone and Android.</p>
+    <form id="join" action="https://app.kit.com/forms/10408198/subscriptions" method="post" novalidate>
+      <label for="email">Hear about it when it's out</label>
+      <div><input type="email" id="email" name="email_address" autocomplete="email" placeholder="you@example.com"><button>Tell me</button></div>
+      <label class="tick" for="early"><input type="checkbox" id="early" name="fields[early]" value="yes"> I'd like to try it early, too</label>
+      <output id="said" for="email" role="status"></output>
+      <small>One email on launch day, and you can leave the list any time. Kit keeps the list for us. Under 16? Ask a grown-up to sign up.</small>
+    </form>
+  </div>
+  <div class="isles">
+    <img src="town0.webp" width="900" height="695" alt="">
+    <img src="town4.webp" width="900" height="772" alt="">
+    <img src="town2.webp" width="900" height="663" alt="A small floating 1920s city full of crooks, with a laundry, a cinema and a bank">
+  </div>
+</div></section>
+
+<section class="films" id="videos">
+  <h2>How crime works around here</h2>
+  <div class="row v" id="films"></div>
+</section>
+
+<div id="towns"></div>
+
+<section class="how">
+  <h2>Your crooks work. You tap, upgrade and relax.</h2>
+  <div class="row">
+    <div class="step"><img src="i_cheese.png" width="92" height="92" alt=""><p><b>Crooks make loot</b>Hire a boss and they keep going while you're away.</p></div>
+    <div class="step"><img src="i_runner.png" width="92" height="92" alt=""><p><b>Runners carry it</b>Totally normal men with totally normal sacks.</p></div>
+    <div class="step"><img src="i_bath.png" width="92" height="92" alt=""><p><b>The bath washes it</b>Clean money. Very clean. Smells of lavender.</p></div>
+  </div>
+  <p class="fair">Free to play. No forced ads, no random boxes, and you can finish the whole thing without paying.</p>
+</section>
+
+<section class="last">
+  <h2>The future is not going to rob itself</h2>
+  <a class="go" href="#join">Tell me when it's out</a>
+  <img src="town4.webp" width="900" height="772" alt="">
+</section>
+<footer><p>Crime Through Time is made by General Recall. No real banks, moons or olives were harmed.</p></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id)
+const films = [["bank", "How to rob a bank", "22 seconds"], ["car", "The cheap mechanic", "25 seconds"], ["moon", "How to steal the Moon", "24 seconds"]]
+$("films").innerHTML = films.map(([f, name]) => `<figure><video id="v-${f}" src="${f}.mp4" poster="${f}.jpg" controls playsinline preload="none" aria-label="${name}"></video><figcaption>${name}</figcaption></figure>`).join("")
+const vids = [...document.querySelectorAll("video")]
+for (const v of vids) v.addEventListener("play", () => vids.forEach(o => o !== v && o.pause()))
+
+const towns = [
+  ["Ancient Rome", "A floating Roman town with temples, an olive oil stall and a bathhouse", [["Fake Olive Oil", "Now with up to 4% olive!"], ["Rigged Chariot Races", "That horse is wearing sandals."], ["The Emperor's Treasury", "One very tall tax inspector."]]],
+  ["Old Japan", "A floating Japanese town with pagodas and cherry blossom", [["Haunted Inn", "Breakfast included. So is Kevin."], ["Pillow Sumo", "Three crooks. One pillow. No refunds."], ["Ninja Removals", "You were never a bush. Neither were we."]]],
+  ["The 1920s", "A floating 1920s city with a cinema, a laundry and an elevated train", [["The Speak-Cheesy", "A secret bar. Ssh. Grilled cheese."], ["Bridge for Sale", "One bridge. Many proud owners."], ["The Walking Bank", "Why rob it when you can borrow all of it?"]]],
+  ["Today", "A floating modern town with a museum, a food truck and a car wash", [["The Fake Food Truck", "One burger. On a string."], ["Porch Pirates", "Real pirates. Very small ship."], ["The Museum Swap", "The new one has more feeling. And a dinosaur."]]],
+  ["The future", "A floating town of the future with domes, a giant clock and the Moon on a stand", [["Clone Rental", "One worker, six jobs. He gets along with himself."], ["The Teleporter Toll", "You arrive. So does your bag. Trousers are extra."], ["Steal the Moon", "Nobody will notice. We left a balloon."]]]]
+$("towns").innerHTML = towns.map(([name, alt, jobs], k) => `<section class="town t${k}"><div><img src="town${k}.webp" width="900" height="${[695, 708, 663, 782, 772][k]}" loading="lazy" alt="${alt}"><div><h2>${name}</h2><ul>${jobs.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ul></div></div></section>`).join("")
+
+// The list is kept by Kit (kit.com). Only the real address sends anything.
+const live = location.hostname.endsWith("generalrecall.com")
+$("join").addEventListener("submit", ev => {
+  ev.preventDefault()
+  $("said").style.color = ""
+  const ok = $("email").value.trim() && $("email").checkValidity()
+  $("said").textContent = !ok ? "That email doesn't look quite right." : live ? "One moment..." : "This is only a preview, so your email was not saved."
+  if (!ok) return $("email").focus()
+  if (!live) return
+  const f = $("join")
+  fetch(f.action, {method: "POST", body: new FormData(f), headers: {Accept: "application/json"}}).then(a => a.json()).then(a => {
+    if (a.status === "quarantined" && a.url) return location.href = a.url // Kit wants to see that this is a person
+    if (a.status !== "success") return $("said").textContent = "That didn't work. Please check your email and try again."
+    $("said").style.color = "#2c6a22"
+    $("said").textContent = "Almost there! Tap the link in the email we just sent you."
+    f.reset()
+  }).catch(() => f.submit()) // no answer we can read: let Kit's own page take over
+})
+}
+</script>
+</body>
+</html>
