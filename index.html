@@ -2,179 +2,257 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Crime Through Time</title>
+<title>General Recall</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="General Recall is a small game studio run by one competitive sailor. We make games worth starting again.">
+<meta name="theme-color" content="#ffcf24">
 <link rel="canonical" href="https://generalrecall.com/">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<meta property="og:title" content="Crime Through Time">
-<meta property="og:description" content="A funny idle game about stealing all of history. Coming to iPhone and Android.">
-<meta property="og:image" content="https://generalrecall.com/card.jpg">
+<link rel="icon" href="studio/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="studio/icon.png">
+<meta property="og:title" content="General Recall">
+<meta property="og:description" content="Games worth starting again.">
+<meta property="og:image" content="https://generalrecall.com/studio/card.png">
 <meta property="og:url" content="https://generalrecall.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="A funny idle game about stealing all of history. Coming to iPhone and Android.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if (location.hash === "#join") location.replace("crime-through-time/#join") // where the sign-up used to be</script>
 <style>
-@font-face{font-family:Fredoka;src:url(fredoka.woff2);font-weight:300 700}
-@font-face{font-family:Rome;src:url(title_rome.woff2)}
-@font-face{font-family:Japan;src:url(title_japan.woff2)}
-@font-face{font-family:City;src:url(title_city.woff2)}
-@font-face{font-family:Future;src:url(title_future.woff2)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;color-scheme:light;background:#7b3fa0;color:#fff;font:500 17px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
-section,footer{padding:clamp(40px,6vw,84px) max(5vw,16px)}
-section>*,footer>*{max-width:1180px;margin-inline:auto}
-h1,h2,p{margin:0}
-h2{font:600 clamp(32px,5vw,50px)/1.05 Fredoka,sans-serif;text-wrap:balance}
-img{display:block;max-width:100%;height:auto}
+@font-face{font-family:Titan;src:url(studio/titan.woff2);font-display:swap}
+@font-face{font-family:Figtree;src:url(studio/figtree.woff2);font-weight:300 900;font-display:swap}
+:root{--yellow:#ffcf24;--blue:#1746c8;--navy:#14235c;--red:#e5322d;--cloth:#fff6e0;--side:max(6vw,20px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{color-scheme:light;background:var(--navy);color:var(--navy);font:500 18px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h2{font:400 clamp(34px,5.4vw,68px)/1.02 Titan,Figtree,sans-serif;text-wrap:balance}
+p{max-width:36em;text-wrap:pretty}
+svg{display:block}
 a{color:inherit}
-:focus-visible{outline:4px solid #ffd24a;outline-offset:3px}
+.b{display:inline-flex;align-items:center;min-height:54px;padding:12px 24px;border:0;border-radius:14px;background:var(--navy);color:var(--cloth);font:700 18px/1.2 Figtree,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform .12s}
+.b:hover{transform:translateY(-2px)}.b:active{transform:translateY(2px)}
+:focus-visible{outline:4px solid var(--red);outline-offset:4px}
 
-.hero{padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(28px,4vw,56px)}
-.hero>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 40px;align-items:center}
-h1{font:400 clamp(56px,19vw,92px)/.98 Rome,Fredoka,fantasy;color:#ffd24a;paint-order:stroke;-webkit-text-stroke:14px #3a2242;stroke-linejoin:round;transform:rotate(-2deg);margin-bottom:20px}
-h1 span{display:block;color:#fff;font-size:.66em}
-.lead{font-size:clamp(20px,2.3vw,26px);line-height:1.3;max-width:24em;margin-bottom:22px}
-.isles{position:relative;aspect-ratio:1/.9}
-.isles img{position:absolute;animation:bob 7s ease-in-out infinite alternate}
-.isles img:nth-child(1){width:50%;left:0;top:5%;animation-duration:9s}
-.isles img:nth-child(2){width:50%;right:0;top:0;animation-duration:8s}
-.isles img:nth-child(3){width:88%;left:6%;bottom:0}
-@keyframes bob{to{translate:0 -12px}}
+/* the General at sea */
+.hero{position:relative;background:var(--yellow);overflow:clip;min-height:min(100svh,900px);display:grid;grid-template-columns:1.05fr 1fr;gap:0 4vw;padding:clamp(28px,6vh,72px) var(--side) 0}
+.say{align-self:center;padding-bottom:clamp(130px,20vh,190px)}
+h1 svg{width:100%;max-width:640px;height:auto}
+.say p{font-size:clamp(20px,2.1vw,28px);line-height:1.3;font-weight:600;margin:clamp(16px,2.4vw,28px) 0}
+.man{position:relative;align-self:end;justify-self:center;width:min(100%,580px,74svh);margin-bottom:clamp(56px,9vh,84px)}
+.man button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;animation:bob 5s ease-in-out infinite alternate;transform-origin:50% 90%;-webkit-tap-highlight-color:transparent}
+.man svg{width:100%;height:auto;overflow:visible}
+@keyframes bob{from{transform:translateY(-6px) rotate(-1.6deg)}to{transform:translateY(10px) rotate(1.6deg)}}
+#order{position:absolute;left:0;top:1%;width:43%;min-height:74px;display:grid;place-items:center;padding:12px;border-radius:18px;background:var(--cloth);font-weight:800;font-size:clamp(15px,1.45vw,20px);line-height:1.2;text-align:center;text-wrap:balance;transform-origin:85% 110%;pointer-events:none}
+#order:after{content:"";position:absolute;right:16%;bottom:-17px;border:9px solid transparent;border-top-color:var(--cloth);border-right-color:var(--cloth)}
+#order.pop{animation:pop .3s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(.6)}}
+.sea{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(80px,13vh,120px);pointer-events:none}
+.sea i{position:absolute;inset:0;background:var(--w) 0 0/300px 100% repeat-x;animation:roll 9s linear infinite}
+.sea i+i{top:34px;animation:roll 6s linear infinite reverse}
+@keyframes roll{to{background-position-x:300px}}
 
-form{background:#fff4dc;color:#3a2242;border-radius:26px;border-bottom:8px solid #e3b98a;padding:20px;max-width:480px}
-form label{display:block;font-weight:600}
-form div{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
-input[type=email]{flex:1 1 200px;height:54px;border:3px solid #3a2242;border-radius:16px;padding:0 14px;background:#fff;color:#3a2242;font:500 17px Fredoka,sans-serif}
-button,.go{display:inline-block;min-height:54px;border:0;border-radius:16px;background:#3f8f3a;color:#fff;font:600 18px/1.2 Fredoka,sans-serif;padding:16px 20px;box-shadow:0 5px 0 #2b6628;text-decoration:none;cursor:pointer}
-button:active,.go:active{transform:translateY(4px);box-shadow:0 1px 0 #2b6628}
-.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}
-.tick input{width:24px;height:24px;flex:none;accent-color:#3f8f3a}
-form small{display:block;font-size:14px;line-height:1.4;color:#6b4a72}
-output{display:block;font-weight:600;color:#a33120}
-output:not(:empty){margin:4px 0 8px}
+/* the start line */
+.race{background:var(--blue);color:var(--cloth);padding:clamp(56px,8vw,110px) 0 0}
+.race>div:first-child{padding:0 var(--side);display:grid;grid-template-columns:1fr 1fr;gap:12px 5vw;align-items:center}
+.race p{font-size:clamp(18px,1.6vw,21px)}
+.board{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:26px var(--side) 0;min-height:112px}
+.board .b{background:var(--yellow);color:var(--navy);min-width:150px;justify-content:center;font-size:21px;min-height:64px}
+.board .b.now{background:var(--red);color:#fff}
+#told{font:400 clamp(21px,2.6vw,34px)/1.15 Titan,Figtree,sans-serif;flex:1 1 280px}
+#best{font-weight:700;min-width:8em}
+.water{--back:34%;position:relative;height:clamp(340px,40vw,500px);overflow:clip}
+.lane{position:absolute;inset:auto 0 0;height:var(--h)}
+.lane i{position:absolute;inset:0;background:var(--w) var(--x) 0/240px 40px repeat-x,linear-gradient(var(--c),var(--c)) 0 39px/100% 100% no-repeat}
+.boat{position:absolute;left:0;top:0;width:clamp(84px,12vw,150px);will-change:transform}
+.boat svg{width:100%;height:auto;overflow:visible;translate:0 -93%}
+.line{position:absolute;left:56%;top:calc(var(--back) - 2px);bottom:9%;width:0;border-left:4px dashed #ffffffb0;translate:-2px 0}
+.mark{position:absolute;left:56%;width:clamp(30px,3.6vw,46px);translate:-50% -88%}
+.mark svg{width:100%;height:auto;overflow:visible}
+#up{transition:transform .5s cubic-bezier(.3,1.4,.6,1);transform:translateY(78px);opacity:0}
+.recalled #up{transform:none;opacity:1}
 
-.films{background:#ffd24a;color:#3a2242}
-.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
-figure{margin:0}
-video{display:block;width:100%;aspect-ratio:9/16;border-radius:26px;background:#3a2242;border:6px solid #3a2242}
-figcaption{font-size:20px;font-weight:600;padding:12px 4px 0;line-height:1.25}
+.why{background:var(--cloth);padding:clamp(64px,9vw,130px) var(--side)}
+.why div{display:grid;grid-template-columns:1.1fr 1fr;gap:28px 6vw;align-items:center;max-width:1240px;margin:auto}
+.why svg{width:100%;height:auto;overflow:visible}
+.why h2{margin-bottom:22px}.why p+p{margin-top:14px}
 
-.town>div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 48px;align-items:center}
-.town{padding-block:clamp(24px,3vw,44px)}
-.town:nth-of-type(even) img{order:2}
-.town h2{font-weight:400;font-size:clamp(38px,6vw,64px);margin-bottom:14px}
-.town ul{list-style:none;margin:0;padding:0;font-size:18px}
-.town li{padding:9px 0;border-top:2px solid color-mix(in srgb,currentColor 25%,transparent);line-height:1.35}
-.town b{font-weight:600;display:block}
-.t0{background:#f6cf8c;color:#4a3126}.t0 h2{font-family:Rome,fantasy}
-.t1{background:#fbc3d0;color:#2f3358}.t1 h2{font-family:Japan,fantasy}
-.t2{background:#2d2836;color:#fbeccb}.t2 h2{font-family:City,fantasy;color:#f2c45f}
-.t3{background:#bfe0ff;color:#1f2f46}.t3 h2{font-weight:600}
-.t4{background:#ff9f4a;color:#12343c}.t4 h2{font-family:Future,fantasy}
+.who{background:#d22a26;color:#fff;padding:clamp(64px,9vw,120px) var(--side)}
+.who div{max-width:1240px;margin:auto}
+.who h2{max-width:14em;margin-bottom:22px}.who p{font-size:clamp(19px,1.7vw,23px)}
 
-.how{background:#fff4dc;color:#3a2242}
-.step{display:flex;gap:16px;align-items:center}
-.step img{width:92px;flex:none;padding:12px;border-radius:22px;background:#ffd58a;image-rendering:pixelated}
-.step b{display:block;font-size:21px;font-weight:600;line-height:1.2}
-.fair{margin-top:40px;font-size:clamp(20px,2.4vw,26px);line-height:1.35;font-weight:600;color:#7b3fa0;max-width:34em;margin-left:max(0px,calc((100% - 1180px)/2))}
+.first{background:var(--yellow);padding:clamp(56px,7vw,96px) var(--side) 0;overflow:clip}
+.first>div:first-child{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center;justify-content:space-between}
+.first h2{margin-bottom:12px}
+.fleet{position:relative;height:clamp(110px,14vw,170px);margin:34px calc(var(--side)*-1) 0}
+.fleet svg{position:absolute;bottom:20px;height:auto;aspect-ratio:512/350;color:#c99a00}
+.fleet:after{content:"";position:absolute;inset:auto 0 0;height:30px;background:var(--w) 0 0/300px 100% repeat-x}
 
-.last{text-align:center;padding-bottom:0;overflow:hidden}
-.last h2{margin-bottom:22px}
-.last img{width:min(620px,96%);margin:26px auto -7%}
-footer{background:#3a2242;font-size:15px;padding-block:26px;position:relative}
-footer p{color:#e6d5ee}
-
+footer{background:var(--navy);color:var(--cloth);padding:34px var(--side) 44px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer b{font:400 24px Titan,Figtree,sans-serif}
 @media(max-width:760px){
-.hero>div,.town>div{grid-template-columns:minmax(0,1fr)}
-.town:nth-of-type(even) img{order:0}
-.town img{width:92%;margin-inline:auto}
-.row.v{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
-.v figure{flex:0 0 74%;scroll-snap-align:center}
-.row{grid-template-columns:minmax(0,1fr)}
+.hero{grid-template-columns:1fr;min-height:0;padding-top:26px;gap:26px}
+.say{padding:0}.man{width:min(92%,400px);margin-bottom:50px}
+#order{font-size:15px;left:-3%}
+.race>div:first-child,.why div{grid-template-columns:1fr}.why svg{max-width:340px;order:1}
 }
-@media(prefers-reduced-motion:reduce){.isles img{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<section class="hero"><div>
-  <div>
-    <h1>Crime <span>Through Time</span></h1>
-    <p class="lead">The idle game about stealing all of history. Coming to iPhone and Android.</p>
-    <form id="join" action="https://app.kit.com/forms/10408198/subscriptions" method="post" novalidate>
-      <label for="email">Hear about it when it's out</label>
-      <div><input type="email" id="email" name="email_address" autocomplete="email" placeholder="you@example.com"><button>Tell me</button></div>
-      <label class="tick" for="early"><input type="checkbox" id="early" name="fields[early]" value="yes"> I'd like to try it early, too</label>
-      <output id="said" for="email" role="status"></output>
-      <small>One email on launch day, and you can leave the list any time. Kit keeps the list for us. Under 16? Ask a grown-up to sign up.</small>
-    </form>
-  </div>
-  <div class="isles">
-    <img src="town0.webp" width="900" height="695" alt="">
-    <img src="town4.webp" width="900" height="772" alt="">
-    <img src="town2.webp" width="900" height="663" alt="A small floating 1920s city full of crooks, with a laundry, a cinema and a bank">
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hat" viewBox="0 -60 512 350"><path d="M256-50V200" stroke="#6d3a2a" stroke-width="16" stroke-linecap="round"/><path d="M272-40Q420 60 440 150L272 168Z" fill="var(--sail,#fff6e0)"/><path d="M240-20Q150 80 110 150L240 168Z" fill="var(--sail,#fff6e0)" opacity=".82"/><path d="M44 158q104 50 212 46 108 4 212-46c4 78-78 124-212 124S40 236 44 158Z" fill="var(--hull,#14235c)"/><path d="M44 158q104 50 212 46 108 4 212-46" fill="none" stroke="var(--rim,#fff6e0)" stroke-width="17" stroke-linecap="round"/><circle cx="256" cy="244" r="20" fill="var(--rim,#fff6e0)"/></symbol>
+<symbol id="shade" viewBox="0 -60 512 350"><path fill="currentColor" d="M248-50h16v12Q420 60 440 150L380 180q50-6 88-22c4 78-78 124-212 124S40 236 44 158q40 18 76 28l-10-36Q150 80 248-30Z"/></symbol></svg>
+
+<header class="hero">
+<div class="say">
+<h1 aria-label="General Recall"><svg viewBox="630 168 716 302" aria-hidden="true"><g id="words"><g fill="#14235c" transform="translate(635.41 290.33) scale(0.15297 -0.15297)"><path transform="translate(0 0)" d="M257 -8Q223 -8 194.0 -1.0Q165 6 133.5 28.5Q102 51 80 88Q30 172 30 341Q30 434 55.0 505.0Q80 576 118.0 615.5Q156 655 209.0 680.0Q262 705 308.0 712.5Q354 720 406 720Q526 720 575.0 699.5Q624 679 624 621Q624 575 607.0 521.5Q590 468 557 468Q549 468 489.0 483.5Q429 499 399 499Q313 499 313 354Q313 281 333.0 245.5Q353 210 383 206V296Q383 321 434.0 342.0Q485 363 532.0 363.0Q579 363 600.5 357.0Q622 351 630 340Q644 322 644 308V31Q644 18 591.5 10.0Q539 2 482.5 2.0Q426 2 411.0 7.5Q396 13 394 38L387 97H379Q372 54 343.5 23.0Q315 -8 257 -8Z"/><path transform="translate(674 0)" d="M547 0H123Q74 0 57.0 7.0Q40 14 40 29V662Q40 688 63.5 699.0Q87 710 148 710H550Q571 710 571.0 640.5Q571 571 562.0 534.5Q553 498 538 498Q473 498 319 511V444Q467 450 512 450Q539 450 539.0 387.0Q539 324 528.5 291.5Q518 259 500 259L319 263V199Q493 212 559 212Q580 212 580.0 142.0Q580 72 571.0 36.0Q562 0 547 0Z"/><path transform="translate(1284 0)" d="M40 29V643Q40 668 97.5 689.0Q155 710 228 710Q254 710 267 708Q301 703 315 665L411 407H415V643Q415 668 472.0 689.0Q529 710 602 710Q665 710 682 686Q694 669 694 655V29Q694 16 632.5 8.0Q571 0 497.5 0.0Q424 0 417 19L324 265H319V29Q319 16 257.5 8.0Q196 0 135.0 0.0Q74 0 57.0 7.0Q40 14 40 29Z"/><path transform="translate(2018 0)" d="M547 0H123Q74 0 57.0 7.0Q40 14 40 29V662Q40 688 63.5 699.0Q87 710 148 710H550Q571 710 571.0 640.5Q571 571 562.0 534.5Q553 498 538 498Q473 498 319 511V444Q467 450 512 450Q539 450 539.0 387.0Q539 324 528.5 291.5Q518 259 500 259L319 263V199Q493 212 559 212Q580 212 580.0 142.0Q580 72 571.0 36.0Q562 0 547 0Z"/><path transform="translate(2628 0)" d="M320 29Q320 16 259.0 8.0Q198 0 136.5 0.0Q75 0 57.5 7.0Q40 14 40 29V672Q40 698 105.5 709.0Q171 720 271.0 720.0Q371 720 400.5 719.5Q430 719 470.0 716.0Q510 713 533.5 706.0Q557 699 585.5 688.0Q614 677 630.0 659.5Q646 642 661 618Q688 575 688.0 495.5Q688 416 661.5 361.5Q635 307 591 279Q706 98 706.0 49.0Q706 0 509 0Q452 0 430.0 5.0Q408 10 402 27L337 233L320 234ZM320 388H346Q404 388 404 478Q404 524 388.5 543.0Q373 562 353 562H320Z"/><path transform="translate(3344 0)" d="M10 48Q10 72 99.0 354.5Q188 637 201 680Q206 693 281.5 701.5Q357 710 443.5 710.0Q530 710 539 680Q728 52 728.0 42.0Q728 32 716 22Q688 0 605 0Q428 0 424 42L417 107H321L316 51Q314 22 285.5 11.0Q257 0 183.0 0.0Q109 0 59.5 13.5Q10 27 10 48ZM396 297 381 477H359L342 297Z"/><path transform="translate(4082 0)" d="M124 0Q74 0 57.0 5.5Q40 11 40 24V646Q40 668 98.0 689.5Q156 711 228 711Q292 711 312 684Q319 674 319 664V221Q441 229 503 229Q524 229 524.0 162.5Q524 96 515.0 48.0Q506 0 491 0Z"/></g><g fill="#14235c" transform="translate(632.53 459.81) scale(0.18677 -0.18677)"><path transform="translate(0 0)" d="M320 29Q320 16 259.0 8.0Q198 0 136.5 0.0Q75 0 57.5 7.0Q40 14 40 29V672Q40 698 105.5 709.0Q171 720 271.0 720.0Q371 720 400.5 719.5Q430 719 470.0 716.0Q510 713 533.5 706.0Q557 699 585.5 688.0Q614 677 630.0 659.5Q646 642 661 618Q688 575 688.0 495.5Q688 416 661.5 361.5Q635 307 591 279Q706 98 706.0 49.0Q706 0 509 0Q452 0 430.0 5.0Q408 10 402 27L337 233L320 234ZM320 388H346Q404 388 404 478Q404 524 388.5 543.0Q373 562 353 562H320Z"/><path transform="translate(716 0)" d="M547 0H123Q74 0 57.0 7.0Q40 14 40 29V662Q40 688 63.5 699.0Q87 710 148 710H550Q571 710 571.0 640.5Q571 571 562.0 534.5Q553 498 538 498Q473 498 319 511V444Q467 450 512 450Q539 450 539.0 387.0Q539 324 528.5 291.5Q518 259 500 259L319 263V199Q493 212 559 212Q580 212 580.0 142.0Q580 72 571.0 36.0Q562 0 547 0Z"/><path transform="translate(1326 0)" d="M81 130Q30 216 30 352Q30 443 58.5 513.0Q87 583 127.5 621.0Q168 659 220 682Q304 720 389 720Q511 720 564 700Q588 691 607.0 672.0Q626 653 626.0 617.0Q626 581 608.5 526.0Q591 471 558 471Q548 471 484.0 487.0Q420 503 397 503Q362 503 337.5 464.0Q313 425 313.0 353.0Q313 281 334.5 241.0Q356 201 391 201Q416 201 481.5 221.5Q547 242 558 242Q589 242 606.5 185.0Q624 128 624.0 93.0Q624 58 602.5 37.5Q581 17 541.0 7.5Q501 -2 459.5 -5.5Q418 -9 378.5 -9.0Q339 -9 317.5 -7.0Q296 -5 261.0 3.0Q226 11 197.0 25.0Q168 39 135.5 66.0Q103 93 81 130Z"/><path transform="translate(1982 0)" d="M10 48Q10 72 99.0 354.5Q188 637 201 680Q206 693 281.5 701.5Q357 710 443.5 710.0Q530 710 539 680Q728 52 728.0 42.0Q728 32 716 22Q688 0 605 0Q428 0 424 42L417 107H321L316 51Q314 22 285.5 11.0Q257 0 183.0 0.0Q109 0 59.5 13.5Q10 27 10 48ZM396 297 381 477H359L342 297Z"/><path transform="translate(2720 0)" d="M124 0Q74 0 57.0 5.5Q40 11 40 24V646Q40 668 98.0 689.5Q156 711 228 711Q292 711 312 684Q319 674 319 664V221Q441 229 503 229Q524 229 524.0 162.5Q524 96 515.0 48.0Q506 0 491 0Z"/><path transform="translate(3264 0)" d="M124 0Q74 0 57.0 5.5Q40 11 40 24V646Q40 668 98.0 689.5Q156 711 228 711Q292 711 312 684Q319 674 319 664V221Q441 229 503 229Q524 229 524.0 162.5Q524 96 515.0 48.0Q506 0 491 0Z"/></g></g></svg></h1>
+<p>Games worth starting again.</p>
+<button class="b" id="recall">Sound the recall</button>
+</div>
+<div class="man"><button id="man" aria-label="Ask the General for orders" title="Do not poke the General"><svg viewBox="0 -80 512 576" aria-hidden="true"><g><g>
+<path d="M60 474c0-66 56-94 126-98h140c70 4 126 32 126 98 0 14-10 22-24 22H84c-14 0-24-8-24-22Z" fill="#e5322d"/>
+<path d="M452 474c0 14-10 22-24 22H256V376h70c70 4 126 32 126 98Z" fill="#c02530"/>
+<path d="M196 376h120l-60 92Z" fill="#fff6e0"/><path d="M256 418l-22-26h44Z" fill="#14235c"/>
+<g fill="#fff6e0"><path d="M50 440c0-32 32-52 76-52 24 0 34 12 30 28-4 14-20 18-34 22v34H98v-20H86v22H62v-20c-8-2-12-8-12-14ZM462 440c0-32-32-52-76-52-24 0-34 12-30 28 4 14 20 18 34 22v34h24v-20h12v22h24v-20c8-2 12-8 12-14Z"/></g>
+<path d="M154 236h204v92c0 66-44 104-102 104s-102-38-102-104Z" fill="#ffbf9b"/><path d="M358 236v92c0 66-44 104-102 104-16 0-31-3-44-8 66-6 98-62 98-188Z" fill="#ee9b7a"/>
+<circle cx="150" cy="316" r="21" fill="#ffbf9b"/><circle cx="362" cy="316" r="21" fill="#ee9b7a"/>
+<g fill="none" stroke="#14235c" stroke-width="5" stroke-linejoin="round"><path d="M168 197L256 62 344 197"/><path d="M256 62L232 126 256 190 280 126Z"/></g><path d="M232 126h48" stroke="#6d3a2a" stroke-width="9" stroke-linecap="round"/><path d="M256-32V214" stroke="#6d3a2a" stroke-width="14" stroke-linecap="round"/><g id="hoist"><g transform="translate(250 -69) scale(.34)" id="flag"></g></g>
+<path d="M44 158q104 50 212 46 108 4 212-46c4 78-78 124-212 124S40 236 44 158Z" fill="#14235c"/>
+<path d="M468 158c4 78-78 124-212 124-30 0-58-2-82-7 150-6 222-44 250-99Z" fill="#0b1640"/>
+<path d="M44 158q104 50 212 46 108 4 212-46" fill="none" stroke="#fff6e0" stroke-width="17" stroke-linecap="round"/>
+<circle cx="256" cy="244" r="23" fill="#fff6e0"/><circle cx="256" cy="244" r="12" fill="#e5322d"/>
+<g fill="#231338" id="eyes"><circle cx="212" cy="316" r="13"/><circle cx="300" cy="316" r="13"/></g>
+<path d="M178 288q34-6 58 16M334 288q-34-6-58 16" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/>
+<path d="M256 312c14 0 26 20 26 36s-12 24-26 24-26-8-26-24 12-36 26-36Z" fill="#f07f66"/>
+<path d="M256 366c-34-22-66-14-86 8-22 22-52 16-58-8-4-18 12-28 24-20-10-28-52-18-52 20 0 44 44 66 90 58 36-4 66-16 82-36 16 20 46 32 82 36 46 8 90-14 90-58 0-38-42-48-52-20 12-8 28 2 24 20-6 24-36 30-58 8-20-22-52-30-86-8Z" fill="#fff"/>
+<path d="M88 386c12 28 48 38 86 30 40-6 70-20 82-40 12 20 42 34 82 40 38 8 74-2 86-30-8 30-46 46-86 38-36-4-66-16-82-36-16 20-46 32-82 36-40 8-78-8-86-38Z" fill="#c9d6f2"/></g></g></svg></button><div id="order" role="status">Places, everyone. Not you.</div></div>
+<div class="sea" aria-hidden="true"><i style="--w:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%20120%27%20preserveAspectRatio%3D%27none%27%20width%3D%27300%27%20height%3D%27120%27%3E%3Cpath%20d%3D%27M0%2022Q75-16%20150%2022T300%2022V120H0Z%27%20fill%3D%27%233c6bea%27/%3E%3C/svg%3E&quot;)"></i><i style="--w:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%20120%27%20preserveAspectRatio%3D%27none%27%20width%3D%27300%27%20height%3D%27120%27%3E%3Cpath%20d%3D%27M0%2022Q75-16%20150%2022T300%2022V120H0Z%27%20fill%3D%27%231746c8%27/%3E%3C/svg%3E&quot;)"></i></div>
+</header>
+
+<main>
+<section class="race" id="race">
+<div><h2>Don't be early</h2><p>Cross the line as close after zero as you dare. The clock hides for the last two seconds. Go too soon and the General calls everybody back.</p></div>
+<div class="board"><button class="b" id="go">Line up</button><div id="told" role="status">You're the yellow one.</div><div id="best"></div></div>
+<div class="water" id="water" aria-hidden="true"></div>
+</section>
+
+<section class="why"><div>
+<div style="display:block"><h2>What's a general recall?</h2>
+<p>In a sailboat race, it's what happens when too many boats jump the start. This flag goes up, the horn sounds twice, and the whole fleet turns round to try again.</p>
+<p>To a soldier, recall is the call back to base. To us, it's the feeling a good game gives you: that was close, one more go.</p></div>
+<svg id="big" viewBox="0 70 560 360" role="img" aria-label="The general recall flag: a long blue pennant with a yellow pennant inside it"></svg>
 </div></section>
 
-<section class="films" id="videos">
-  <h2>How crime works around here</h2>
-  <div class="row v" id="films"></div>
-</section>
+<section class="who"><div><h2>One sailor, a computer and a very stern General</h2>
+<p>General Recall is an independent game studio run by one competitive sailor. We make games that are quick to start, hard to put down and never quite as serious as the General would like.</p></div></section>
 
-<div id="towns"></div>
-
-<section class="how">
-  <h2>Your crooks work. You tap, upgrade and relax.</h2>
-  <div class="row">
-    <div class="step"><img src="i_cheese.png" width="92" height="92" alt=""><p><b>Crooks make loot</b>Hire a boss and they keep going while you're away.</p></div>
-    <div class="step"><img src="i_runner.png" width="92" height="92" alt=""><p><b>Runners carry it</b>Totally normal men with totally normal sacks.</p></div>
-    <div class="step"><img src="i_bath.png" width="92" height="92" alt=""><p><b>The bath washes it</b>Clean money. Very clean. Smells of lavender.</p></div>
-  </div>
-  <p class="fair">Free to play. No forced ads, no random boxes, and you can finish the whole thing without paying.</p>
-</section>
-
-<section class="last">
-  <h2>The future is not going to rob itself</h2>
-  <a class="go" href="#join">Tell me when it's out</a>
-  <img src="town4.webp" width="900" height="772" alt="">
-</section>
-<footer><p>Crime Through Time is made by General Recall. No real banks, moons or olives were harmed.</p></footer>
+<section class="first"><div><div><h2>First over the line</h2><p>Crime Through Time, a funny idle game for iPhone and Android. The rest of the fleet is still below the horizon.</p></div>
+<a class="b" href="crime-through-time/">See the first game</a></div>
+<div class="fleet" aria-hidden="true"><svg style="left:12%;width:9%"><use href="#shade"/></svg><svg style="left:46%;width:6%"><use href="#shade"/></svg><svg style="left:74%;width:11%"><use href="#shade"/></svg></div></section>
+</main>
+<footer><b>General Recall</b><span>That is all. Dismissed.</span></footer>
 
 <script>
 {
-const $ = id => document.getElementById(id)
-const films = [["bank", "How to rob a bank", "22 seconds"], ["car", "The cheap mechanic", "25 seconds"], ["moon", "How to steal the Moon", "24 seconds"]]
-$("films").innerHTML = films.map(([f, name]) => `<figure><video id="v-${f}" src="${f}.mp4" poster="${f}.jpg" controls playsinline preload="none" aria-label="${name}"></video><figcaption>${name}</figcaption></figure>`).join("")
-const vids = [...document.querySelectorAll("video")]
-for (const v of vids) v.addEventListener("play", () => vids.forEach(o => o !== v && o.pause()))
+const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduced-motion:reduce)").matches
+const wave = (c, w, h) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none' width='${w}' height='${h}'><path d='M0 20Q75-16 150 20T300 20V120H0Z' fill='${c}'/></svg>`)}")`
+document.querySelector(".fleet").style.setProperty("--w", wave("#14235c", 300, 90))
 
-const towns = [
-  ["Ancient Rome", "A floating Roman town with temples, an olive oil stall and a bathhouse", [["Fake Olive Oil", "Now with up to 4% olive!"], ["Rigged Chariot Races", "That horse is wearing sandals."], ["The Emperor's Treasury", "One very tall tax inspector."]]],
-  ["Old Japan", "A floating Japanese town with pagodas and cherry blossom", [["Haunted Inn", "Breakfast included. So is Kevin."], ["Pillow Sumo", "Three crooks. One pillow. No refunds."], ["Ninja Removals", "You were never a bush. Neither were we."]]],
-  ["The 1920s", "A floating 1920s city with a cinema, a laundry and an elevated train", [["The Speak-Cheesy", "A secret bar. Ssh. Grilled cheese."], ["Bridge for Sale", "One bridge. Many proud owners."], ["The Walking Bank", "Why rob it when you can borrow all of it?"]]],
-  ["Today", "A floating modern town with a museum, a food truck and a car wash", [["The Fake Food Truck", "One burger. On a string."], ["Porch Pirates", "Real pirates. Very small ship."], ["The Museum Swap", "The new one has more feeling. And a dinosaur."]]],
-  ["The future", "A floating town of the future with domes, a giant clock and the Moon on a stand", [["Clone Rental", "One worker, six jobs. He gets along with himself."], ["The Teleporter Toll", "You arrive. So does your bag. Trousers are extra."], ["Steal the Moon", "Nobody will notice. We left a balloon."]]]]
-$("towns").innerHTML = towns.map(([name, alt, jobs], k) => `<section class="town t${k}"><div><img src="town${k}.webp" width="900" height="${[695, 708, 663, 782, 772][k]}" loading="lazy" alt="${alt}"><div><h2>${name}</h2><ul>${jobs.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ul></div></div></section>`).join("")
+// The flag: a long triangle that waves. t moves the wave along it.
+function pennant(x0, x1, half, tip, t) {
+  const top = [], low = []
+  for (let i = 0; i <= 30; i++) {
+    const x = x0 + (x1 - x0) * i / 30, k = (x - 40) / 440
+    const y = 250 + (12 + 30 * k) * Math.min(1, k * 4 + .1) * Math.sin(k * 11.5 - t), h = half + (tip - half) * i / 30
+    top.push(x.toFixed(1) + " " + (y - h).toFixed(1)); low.unshift(x.toFixed(1) + " " + (y + h).toFixed(1))
+  }
+  return "M" + top.concat(low).join("L") + "Z"
+}
+const cloth = '<path fill="#1746c8" stroke="#1746c8" stroke-width="16" stroke-linejoin="round"/><path fill="#ffcf24" stroke="#ffcf24" stroke-width="16" stroke-linejoin="round"/>'
+$("big").innerHTML = '<path d="M30 80V430" stroke="#6d3a2a" stroke-width="16" stroke-linecap="round"/><g>' + cloth + "</g>"
+$("flag").innerHTML = cloth
+const flags = [$("flag"), $("big").querySelector("g")]
+function ripple(t) { for (const f of flags) { f.children[0].setAttribute("d", pennant(42, 474, 122, 5, t)); f.children[1].setAttribute("d", pennant(82, 372, 70, 5, t)) } }
+ripple(0)
+if (!still) { let last = 0; requestAnimationFrame(function loop(now) { if (now - last > 30) { last = now; ripple(now / 260) } requestAnimationFrame(loop) }) }
 
-// The list is kept by Kit (kit.com). Only the real address sends anything.
-const live = location.hostname.endsWith("generalrecall.com")
-$("join").addEventListener("submit", ev => {
-  ev.preventDefault()
-  $("said").style.color = ""
-  const ok = $("email").value.trim() && $("email").checkValidity()
-  $("said").textContent = !ok ? "That email doesn't look quite right." : live ? "One moment..." : "This is only a preview, so your email was not saved."
-  if (!ok) return $("email").focus()
-  if (!live) return
-  const f = $("join")
-  fetch(f.action, {method: "POST", body: new FormData(f), headers: {Accept: "application/json"}}).then(a => a.json()).then(a => {
-    if (a.status === "quarantined" && a.url) return location.href = a.url // Kit wants to see that this is a person
-    if (a.status !== "success") return $("said").textContent = "That didn't work. Please check your email and try again."
-    $("said").style.color = "#2c6a22"
-    $("said").textContent = "Almost there! Tap the link in the email we just sent you."
-    f.reset()
-  }).catch(() => f.submit()) // no answer we can read: let Kit's own page take over
-})
+// The horn on the committee boat.
+let air
+function horn(long, after = 0) {
+  try {
+    air = air || new (window.AudioContext || webkitAudioContext)(); air.resume()
+    const at = air.currentTime + after, g = air.createGain(), low = air.createBiquadFilter()
+    low.type = "lowpass"; low.frequency.value = 1500; low.connect(g).connect(air.destination)
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.16, at + .03); g.gain.setValueAtTime(.16, at + long - .06); g.gain.linearRampToValueAtTime(0, at + long)
+    for (const f of [233, 294, 296]) { const o = air.createOscillator(); o.type = "sawtooth"; o.frequency.value = f; o.connect(low); o.start(at); o.stop(at + long) }
+  } catch (e) {}
+}
+
+const orders = ["Hold the line. No, that line.", "Who touched the mainsheet?", "I am not stuck. I am holding.", "That is not a hat. Fine, it is a hat.", "Stand up straight. Now lean.", "I have never been early in my life.", "Winds light. Excuses heavy.", "Do not poke the General.", "Places, everyone. Not you."]
+let said = -1
+function order(text) { const o = $("order"); o.textContent = text; o.classList.remove("pop"); void o.offsetWidth; o.classList.add("pop") }
+$("man").onclick = () => order(orders[said = (said + 1) % orders.length])
+$("recall").onclick = () => {
+  horn(.45); horn(.45, .65); order("General recall! Again!")
+  if (!still) $("hoist").animate([{transform: "translateY(150px)"}, {transform: "none"}], {duration: 1300, easing: "cubic-bezier(.3,1.3,.6,1)"})
+}
+// He keeps an eye on you.
+addEventListener("pointermove", e => {
+  const r = $("man").getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height * .66, d = Math.hypot(x, y) || 1, k = Math.min(6, d / 40)
+  $("eyes").setAttribute("transform", `translate(${(x / d * k).toFixed(1)} ${(y / d * k).toFixed(1)})`)
+}, {passive: true})
+
+// The start: four hats, back to front. The yellow one is yours.
+const fleet = [{sail: "#e5322d", h: 66}, {sail: "#fff6e0", h: 51}, {sail: "#ff8f3f", h: 35}, {sail: "#ffcf24", h: 17, you: true}]
+const deep = ["#1f55e0", "#1a4bd0", "#1840b4", "#14235c"]
+const mark = body => `<svg viewBox="-30 -110 60 130">${body}</svg>`
+$("water").innerHTML = `<div class="mark" style="top:calc(var(--back) + 6px)">${mark('<path d="M0 10V-105" stroke="#6d3a2a" stroke-width="7" stroke-linecap="round"/><g><g id="up"><path d="M4-104L74-86 4-68Z" fill="#14235c"/><path d="M4-96L46-86 4-76Z" fill="#ffcf24"/></g></g>')}</div>`
+  + fleet.map((b, i) => `<div class="lane" style="--h:${b.h}%;--c:${deep[i]};--x:${i * 70}px;--w:${wave(deep[i], 240, 40).replace(/"/g, "&quot;")}"><div class="boat" style="--sail:${b.sail}${b.you ? ";--hull:#e5322d" : ""}"><svg viewBox="0 -60 512 350"><use href="#hat"/></svg></div><i></i></div>`).join("")
+  + `<div class="line"></div><div class="mark" style="bottom:2%;translate:-50% 0">${mark('<path d="M-22 14L-14-40H14L22 14Z" fill="#ff8f3f"/><path d="M-19-6H19" stroke="#fff6e0" stroke-width="9"/>')}</div>`
+const hulls = [...document.querySelectorAll(".boat")], go = $("go"), told = $("told")
+let state = "rest", zero = 0, best = null
+try { best = +localStorage.grStart || null } catch (e) {}
+const showBest = () => $("best").textContent = best ? `Your best: ${best.toFixed(2)} s` : ""
+showBest()
+fleet.forEach(b => { b.x = 0; b.off = Infinity })
+const tell = (t, b, red) => { told.textContent = t; go.textContent = b; go.classList.toggle("now", !!red) }
+
+function press() {
+  const now = performance.now(), me = fleet[3]
+  if (state === "rest") {
+    $("water").classList.remove("recalled"); horn(.25)
+    fleet.forEach((b, i) => { b.x = 0; b.off = b.you ? Infinity : 170 + Math.random() * 380 })
+    zero = now + 5000; state = "count"; tell("5", "Go!", true)
+  } else if (state === "count" || state === "open") {
+    const late = now - zero; me.off = late
+    if (late < 0) {
+      state = "back"; $("water").classList.add("recalled"); horn(.45, .1); horn(.45, .75)
+      go.disabled = true; tell(`${(-late / 1000).toFixed(2)} seconds early. General recall!`, "Again")
+      setTimeout(() => { state = "rest"; go.disabled = false }, 1500)
+    } else {
+      const s = late / 1000, place = 1 + fleet.filter(b => b.off < late).length
+      state = "away"; tell(`${s.toFixed(2)} seconds. ${["First off the line!", "Second. Respectable.", "Third. The General sighs.", "Last. We'll say it was the wind."][place - 1]}`, "Again")
+      go.disabled = true; setTimeout(() => { state = "rest"; go.disabled = false }, 900)
+      if (!best || s < best) { best = Math.max(.01, s); showBest(); try { localStorage.grStart = best } catch (e) {} }
+    }
+  }
+}
+go.addEventListener("pointerdown", e => { if (e.button === 0) press() })
+go.addEventListener("click", e => { if (e.detail === 0) press() }) // the keyboard
+
+let then = 0, seen = false
+function sail(now) {
+  const dt = Math.min(.05, (now - then) / 1000); then = now
+  const t = now - zero, W = $("water").clientWidth, wide = hulls[0].clientWidth, left = W * .56 - wide - 8
+  if (state === "count") { const s = Math.ceil(-t / 1000); if (t >= 0) { state = "open"; horn(.5); told.textContent = "Go!" } else { const x = s > 2 ? String(s) : "…"; if (told.textContent !== x) told.textContent = x } }
+  if (state === "open" && t > 4000) { state = "rest"; tell("Still there? They left without you.", "Again") }
+  fleet.forEach((b, i) => {
+    if (state === "back") b.x += (0 - b.x) * Math.min(1, dt * 2.2) + (b.you && now - zero - b.off < 260 ? 1.2 * dt : 0)
+    else if (zero && t > b.off && t > -5000) b.x += dt * Math.min(.42, .12 + (t - b.off) / 2600) * (b.you ? 1 : .97)
+    const sway = still ? 0 : Math.sin(now / 700 + i * 1.7)
+    hulls[i].style.transform = `translate(${(left - (i % 2 ? 0 : wide * .6) + b.x * W).toFixed(1)}px,${(sway * 3).toFixed(1)}px) rotate(${(sway * 2 - Math.min(5, b.x * 14)).toFixed(2)}deg)`
+  })
+  if (seen) requestAnimationFrame(sail)
+}
+new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(sail) }).observe($("race"))
+sail(performance.now())
 }
 </script>
 </body>
