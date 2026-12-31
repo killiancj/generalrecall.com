@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tell us everything</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Fredoka;src:url(fredoka.woff2);font-weight:300 700}
+@font-face{font-family:Rome;src:url(title_rome.woff2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#9fd6ea;color:#4a3126;font:500 18px/1.45 Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:28px 16px}
+main{width:100%;max-width:520px;background:#fbf4e4;border-radius:26px;padding:26px 22px 24px;border-bottom:12px solid #d9683f}
+h1{font:400 36px/1.1 Rome,fantasy;margin:0 0 10px;color:#93406e}
+p{margin:0 0 14px}
+label{display:block;font-weight:600;margin:0 0 6px}
+textarea{width:100%;height:170px;border:3px solid #d9c4a5;border-radius:16px;padding:12px 14px;font:inherit;color:inherit;background:#fff;resize:vertical}
+textarea:focus-visible,a:focus-visible,button:focus-visible{outline:4px solid #e0a02c;outline-offset:2px}
+.go,button{display:block;width:100%;min-height:58px;margin-top:12px;border:0;border-radius:18px;font:600 21px/1.2 Fredoka,system-ui,sans-serif;text-align:center;text-decoration:none;color:#fff;background:#5c8f33;border-bottom:6px solid #45702a;padding:14px;cursor:pointer}
+button{background:#94705a;border-color:#735443;font-size:18px;min-height:50px;padding:10px}
+small{display:block;margin-top:16px;font-size:16px;color:#7a5c4a;overflow-wrap:anywhere}
+small b{user-select:all;-webkit-user-select:all}
+</style>
+</head>
+<body>
+<main>
+<h1>Tell us everything</h1>
+<p>What was fun? What was confusing? What broke? All of it helps.</p>
+<label for="t">Your message</label>
+<textarea id="t" placeholder="I tapped the horse and…"></textarea>
+<a class="go" id="go" href="mailto:feedback@generalrecall.com?subject=Crime%20Through%20Time">Open it in my email</a>
+<button id="copy" type="button">Copy the message</button>
+<small>Your email app opens and you press send there. If nothing opens, copy the message and send it to <b>feedback@generalrecall.com</b>.</small>
+</main>
+<script>
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search)
+// where they were in the game, and nothing about who they are
+const at=["v","town","step"].map(k=>(q.get(k)||"").replace(/[^\w .-]/g,"").slice(0,24))
+const tail=at[0]?`\n\n(Version ${at[0]}, ${at[1]}, step ${at[2]})`:""
+const link=()=>$("go").href="mailto:feedback@generalrecall.com?subject=Crime%20Through%20Time&body="+encodeURIComponent($("t").value+tail)
+$("t").addEventListener("input",link);link()
+$("copy").onclick=async()=>{let ok=true
+try{await navigator.clipboard.writeText($("t").value+tail)}catch{ok=false}
+$("copy").textContent=ok?"Copied!":"Press and hold the message to copy it"
+setTimeout(()=>$("copy").textContent="Copy the message",2500)}
+</script>
+</body>
+</html>
