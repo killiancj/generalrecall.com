@@ -129,14 +129,14 @@ footer b{font:400 24px Titan,Figtree,sans-serif}
 
 <main>
 <section class="race" id="race">
-<div><h2>Don't be early</h2><p>Cross the line as close after zero as you dare. The clock hides for the last two seconds. Go too soon and the General calls everybody back.</p></div>
+<div><h2>Don't be early</h2><p>Cross the line as close after zero as you dare. The clock hides for the last two seconds. Go too soon and the others will follow, and then the General calls everybody back.</p></div>
 <div class="board"><button class="b" id="go">Line up</button><div id="told" role="status">You're the yellow one.</div><div id="best"></div></div>
 <div class="water" id="water" aria-hidden="true"></div>
 </section>
 
 <section class="why"><div>
 <div style="display:block"><h2>What's a general recall?</h2>
-<p>In a sailboat race, it's what happens when too many boats jump the start. This flag goes up, the horn sounds twice, and the whole fleet turns round to try again.</p>
+<p>In a sailboat race, it's what happens when half the fleet or more jumps the start. This flag goes up, the horn sounds twice, and the whole fleet turns round to try again.</p>
 <p>To a soldier, recall is the call back to base. To us, it's the feeling a good game gives you: that was close, one more go.</p></div>
 <svg id="big" viewBox="0 70 560 360" role="img" aria-label="The general recall flag: a long blue pennant with a yellow pennant inside it"></svg>
 </div></section>
@@ -224,9 +224,12 @@ function press() {
   } else if (state === "count" || state === "open") {
     const late = now - zero; me.off = late
     if (late < 0) {
-      state = "back"; $("water").classList.add("recalled"); horn(.45, .1); horn(.45, .75)
-      go.disabled = true; tell(`${(-late / 1000).toFixed(2)} seconds early. General recall!`, "Again")
-      setTimeout(() => { state = "rest"; go.disabled = false }, 1500)
+      // One boat early is only an individual recall. For a general one most of the fleet goes: two of the others follow you.
+      state = "over"; const stays = Math.floor(Math.random() * 3)
+      fleet.forEach((b, i) => { if (!b.you) b.off = i === stays ? Infinity : late + 130 + Math.random() * 260 })
+      go.disabled = true; tell(`${(-late / 1000).toFixed(2)} seconds early, and the others followed you!`, "Again")
+      setTimeout(() => { state = "back"; $("water").classList.add("recalled"); horn(.45); horn(.45, .65); told.textContent += " General recall!" }, 1000)
+      setTimeout(() => { state = "rest"; go.disabled = false }, 2600)
     } else {
       const s = late / 1000, place = 1 + fleet.filter(b => b.off < late).length
       state = "away"; tell(`${s.toFixed(2)} seconds. ${["First off the line!", "Second. Respectable.", "Third. The General sighs.", "Last. We'll say it was the wind."][place - 1]}`, "Again")
@@ -245,7 +248,7 @@ function sail(now) {
   if (state === "count") { const s = Math.ceil(-t / 1000); if (t >= 0) { state = "open"; horn(.5); told.textContent = "Go!" } else { const x = s > 2 ? String(s) : "…"; if (told.textContent !== x) told.textContent = x } }
   if (state === "open" && t > 4000) { state = "rest"; tell("Still there? They left without you.", "Again") }
   fleet.forEach((b, i) => {
-    if (state === "back") b.x += (0 - b.x) * Math.min(1, dt * 2.2) + (b.you && now - zero - b.off < 260 ? 1.2 * dt : 0)
+    if (state === "back") b.x += (0 - b.x) * Math.min(1, dt * 3.6)
     else if (zero && t > b.off && t > -5000) b.x += dt * Math.min(.42, .12 + (t - b.off) / 2600) * (b.you ? 1 : .97)
     const sway = still ? 0 : Math.sin(now / 700 + i * 1.7)
     hulls[i].style.transform = `translate(${(left - (i % 2 ? 0 : wide * .6) + b.x * W).toFixed(1)}px,${(sway * 3).toFixed(1)}px) rotate(${(sway * 2 - Math.min(5, b.x * 14)).toFixed(2)}deg)`
