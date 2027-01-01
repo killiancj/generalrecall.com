@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VMG: Velocity Made Good</title>
+<meta name="description" content="Realistic keelboat racing. Eight boats, one start line, every sheet in your hands. Coming to PC, from General Recall.">
+<meta name="theme-color" content="#071a26">
+<meta property="og:title" content="VMG: Velocity Made Good">
+<meta property="og:description" content="Realistic keelboat racing. Eight boats, one start line, every sheet in your hands. Coming to PC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://generalrecall.com/vmg/">
+<meta property="og:image" content="https://generalrecall.com/vmg/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../studio/icon.svg" type="image/svg+xml">
+<link rel="preload" href="barlow-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Barlow;src:url(barlow-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(barlow-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--deep:#071a26;--sea:#0d2c3f;--foam:#eef4f5;--mist:#a9c0ca;--kite:#f0412f;--lcd:#cfd8c8;--ink:#0d1010;--case:#1a2129}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--foam);font:500 1.25rem/1.45 Barlow,"Arial Narrow",sans-serif;-webkit-text-size-adjust:100%}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(2.5rem,7vw,4.5rem)}
+p{text-wrap:pretty;max-width:34em}
+.in{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid #ffb833;outline-offset:3px}
+
+.hero{position:relative;min-height:min(100svh,900px);display:grid;align-items:end;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071a26d9,#071a2600 55%),linear-gradient(0deg,#071a26,#071a2600 45%)}
+.hero .in{position:relative;z-index:1;padding:110px 0 64px}
+h1 b{display:block;font-weight:600;font-size:clamp(8rem,25vw,17rem);line-height:.74;letter-spacing:-.02em;margin-left:-.03em}
+h1 span{display:block;font-size:clamp(1.9rem,4.6vw,3.2rem);margin-top:.55em}
+.hero p{margin-top:.7em;max-width:23em;font-size:1.4rem}
+.btn{display:inline-block;background:var(--kite);color:#1a0300;font:600 1.35rem/1 Barlow,sans-serif;padding:.72em 1.1em;border:0;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff5c4a}
+.hero .btn{margin-top:1.1em}
+
+.what{padding:96px 0;display:grid;gap:44px;align-items:center}
+.what p{margin-top:1em;color:var(--mist)}
+.unit{background:var(--case);border:2px solid #323c46;border-radius:20px;padding:16px 16px 20px;width:100%;max-width:440px;justify-self:center}
+.lcd{background:var(--lcd);color:var(--ink);border-radius:5px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.lcd svg{grid-column:1/-1;display:block;width:100%;height:auto;border-bottom:3px solid var(--ink)}
+.cell{padding:8px 12px 6px;font-weight:600}
+.cell+.cell{background:var(--ink);color:var(--lcd)}
+.cell b{display:block;font-size:4.6rem;line-height:.95;font-weight:600;font-variant-numeric:tabular-nums}
+.cell span{font-size:1.05rem}
+.unit label{display:flex;justify-content:space-between;margin:16px 2px 4px;font-size:1.15rem}
+input[type=range]{width:100%;height:44px;accent-color:#ffb833;cursor:pointer;touch-action:pan-y}
+.unit output{display:block;min-height:3em;color:var(--foam);font-size:1.2rem;line-height:1.35}
+
+.shot{position:relative}
+.race{display:grid;gap:72px;padding:24px 0 96px}
+.leg{display:grid;gap:22px}
+.leg img{border-radius:4px}
+.leg h3{font-size:clamp(2rem,4.5vw,3rem)}
+.leg p{margin-top:.6em;color:var(--mist)}
+
+.fleet{background:var(--sea);padding:88px 0}
+.fleet .in>p{margin-top:.8em;color:var(--mist)}
+.who{list-style:none;padding:0;margin-top:40px;border-top:1px solid #ffffff30}
+.who li{display:grid;gap:2px 32px;padding:18px 0;border-bottom:1px solid #ffffff30}
+.who b{font-weight:600;font-size:2rem;line-height:1.1}
+.who span{color:var(--mist)}
+
+.law{padding:96px 0;display:grid;gap:40px}
+.law p{margin-top:1em;color:var(--mist)}
+.city{position:relative}
+.city img{height:min(72vw,640px);object-fit:cover;object-position:60% 60%}
+.city .in{padding:36px 0 88px}
+.city p{margin-top:.8em;color:var(--mist)}
+
+.last{background:var(--kite);color:#1a0300;padding:80px 0}
+.last p{margin-top:.7em;max-width:28em}
+form{margin-top:28px;max-width:560px}
+form label{display:block;font-weight:600;font-size:1.3rem;margin-bottom:8px}
+form div{display:flex;flex-wrap:wrap;gap:10px}
+form input{flex:1 1 240px;min-width:0;font:500 1.3rem/1 Barlow,sans-serif;padding:.7em .8em;border:2px solid #1a0300;border-radius:4px;background:#fff;color:#111}
+.last .btn{background:#1a0300;color:#fff}
+.last .btn:hover{background:#3a0b05}
+.last :focus-visible{outline-color:#1a0300}
+form output{display:block;min-height:1.6em;margin-top:10px;font-weight:600}
+form small{display:block;font-size:1.05rem}
+footer{padding:36px 0 48px;color:var(--mist);font-size:1.1rem}
+footer a{color:var(--foam)}
+
+@media(min-width:820px){
+.what{grid-template-columns:1fr 440px;gap:72px}
+.leg{grid-template-columns:1.7fr 1fr;gap:44px;align-items:center}
+.leg:nth-child(even){grid-template-columns:1fr 1.7fr}
+.leg:nth-child(even) img{order:2}
+.who li{grid-template-columns:260px 1fr;align-items:baseline}
+.law{grid-template-columns:1fr 1fr;gap:72px}
+}
+@media(max-width:819px){.hero::after{background:linear-gradient(0deg,#071a26 51.5%,#071a2600 68%)}.hero .in{padding-bottom:44px}.hero picture,.hero picture img{height:70%;object-position:50% 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<picture><source media="(max-width:819px)" srcset="fleet-phone.webp"><img src="fleet.webp" width="1920" height="1080" alt="A white keelboat with a big red gennaker leading the fleet downwind"></picture>
+<div class="in">
+<h1><b>VMG</b><span>Velocity Made Good</span></h1>
+<p>Realistic keelboat racing. Eight boats, one start line and every sheet in your hands. Coming to PC.</p>
+<a class="btn" href="#steer">Take the helm</a>
+</div>
+</header>
+
+<main>
+<section class="in what" id="steer">
+<div>
+<h2>Fast isn't the same as getting there</h2>
+<p>You can't sail straight into the wind. You sail at an angle, and zigzag. Aim too close to the wind and the boat stops. Aim too far away and she flies, but not towards the mark.</p>
+<p>VMG is the part of your speed that takes you where you're going. Every sailor has lost a race by watching the wrong number.</p>
+<p>Go on. Find the best one.</p>
+</div>
+<div class="unit">
+<div class="lcd">
+<svg viewBox="0 0 400 250" aria-hidden="true">
+<g fill="none" stroke="#0d1010" stroke-width="3">
+<path d="M200 34V222" stroke-dasharray="3 8"/>
+<path d="M330 20v44m-11-14 11 15 11-15"/>
+</g>
+<circle cx="200" cy="22" r="9" fill="#0d1010"/>
+<text x="218" y="29" font-size="20" font-weight="600" font-family="Barlow">MARK</text>
+<text x="349" y="48" font-size="20" font-weight="600" font-family="Barlow">WIND</text>
+<path id="made" stroke="#0d1010" stroke-width="12"/>
+<path id="way" stroke="#0d1010" stroke-width="4"/>
+<path id="across" stroke="#0d1010" stroke-width="2" stroke-dasharray="4 5"/>
+<g id="boat"><path d="M0-30C13-12 13 10 9 24H-9C-13 10-13-12 0-30Z" fill="#cfd8c8" stroke="#0d1010" stroke-width="4"/><path d="M0-14Q-9 4-5 22" fill="none" stroke="#0d1010" stroke-width="4"/></g>
+</svg>
+<div class="cell"><b id="kn">6.3</b><span>Speed, knots</span></div>
+<div class="cell"><b id="vmg">3.0</b><span>VMG, knots</span></div>
+</div>
+<label for="helm"><span>Steer</span><span><span id="deg">62</span>° off the wind</span></label>
+<input type="range" id="helm" min="24" max="62" value="62">
+<output id="say" for="helm"></output>
+</div>
+</section>
+
+<section class="in race" aria-label="A race">
+<article class="leg"><img src="start.webp" width="1280" height="720" loading="lazy" alt="Three boats side by side, six seconds before the start">
+<div><h3>Two minutes of politeness, then a horn</h3><p>The line is 80 metres long and everyone wants the same end of it. Be there at zero, at full speed. Be there at minus one and you go back and start again.</p></div></article>
+<article class="leg"><img src="helm.webp" width="1280" height="720" loading="lazy" alt="The view from the helm, with the crew hiking out on the windward side">
+<div><h3>You pull the strings</h3><p>Mainsheet, jib, traveller and all the fine controls are yours. Your crew hikes, tacks and sets the kite. Puffs show as dark patches on the water. There are no hints.</p></div></article>
+<article class="leg"><img src="mark.webp" width="1280" height="720" loading="lazy" alt="A boat rounding an orange mark">
+<div><h3>Everyone meets at the mark</h3><p>Two laps, six to eight minutes, and one orange buoy that eight boats need at the same moment. Sit on someone's wind on the way there. They would do it to you.</p></div></article>
+</section>
+
+<section class="fleet"><div class="in">
+<h2>Pick your rivals</h2>
+<p>They sail the same boat in the same wind, and they can't see anything you can't.</p>
+<ul class="who">
+<li><b>Marshmallow</b><span>Soft. Friendly. Trims the sails eventually.</span></li>
+<li><b>Corinthian</b><span>Has a job on Monday. Would still like to win.</span></li>
+<li><b>Professional</b><span>Hits the line within seconds of the gun and waits for you to make a mistake.</span></li>
+<li><b>Mixed</b><span>A normal Wednesday night.</span></li>
+<li><b>Your friends</b><span>Up to seven of them, with an eight-letter code. Worse than the professionals, and louder.</span></li>
+</ul>
+</div></section>
+
+<section class="in law">
+<div><h2>The umpire saw that</h2><p>Port gives way to starboard. Windward gives way to leeward. VMG uses the real racing rules, and an umpire who never blinks.</p><p>Foul someone and you owe a penalty turn. If they made you dodge, there's a protest button. It is very satisfying.</p></div>
+<div><h2>Checked against a real boat</h2><p>We sailed her at 63 combinations of wind and angle and compared her with the official speed figures for a real racing keelboat. On average she's about 3% off.</p><p>The water, the winches and the flapping sails are real recordings, too.</p></div>
+</section>
+
+<section class="city">
+<img src="city.webp" width="1920" height="1080" loading="lazy" alt="A keelboat named Recall sailing past the San Francisco skyline">
+<div class="in"><h2>Race on San Francisco Bay</h2><p>A westerly breeze, a big city and nowhere to hide. Paint your boat, dress your crew and give her a name. Ours is called Recall. We were early.</p></div>
+</section>
+
+<section class="last" id="join"><div class="in">
+<h2>See you on the line</h2>
+<p>VMG is being built and raced right now.</p>
+<form method="post" novalidate>
+<label for="email">Hear about it when it's out</label>
+<div><input type="email" id="email" name="email_address" autocomplete="email" placeholder="you@example.com"><button class="btn">Tell me</button></div>
+<output id="said" for="email" role="status"></output>
+<small>You can leave the list any time.</small>
+</form>
+</div></section>
+</main>
+<footer><div class="in">VMG is made by <a href="../">General Recall</a>.</div></footer>
+
+<script>
+const $ = id => document.getElementById(id)
+// Speeds from the game's own physics: 12 knots of wind, flat helm, best trim. Angle off the wind, boat speed.
+const SPEED = [[24, 3.91], [27, 4.44], [30, 4.76], [32, 4.97], [34, 5.25], [36, 5.33], [38, 5.34], [40, 5.53], [43, 5.65], [46, 5.76], [50, 5.89], [55, 6.15], [62, 6.32]]
+function steer() {
+  const a = +$("helm").value, i = Math.max(1, SPEED.findIndex(p => p[0] >= a)), [p, q] = [SPEED[i - 1], SPEED[i]]
+  const kn = p[1] + (q[1] - p[1]) * (a - p[0]) / (q[0] - p[0]), r = a * Math.PI / 180, up = kn * Math.cos(r)
+  $("kn").textContent = kn.toFixed(1); $("vmg").textContent = up.toFixed(1); $("deg").textContent = a
+  const k = 34, x = 200 - Math.sin(r) * kn * k * .8, y = 222 - up * k
+  $("way").setAttribute("d", `M200 222L${x} ${y}`); $("made").setAttribute("d", `M200 222V${y}`); $("across").setAttribute("d", `M200 ${y}H${x}`)
+  $("boat").setAttribute("transform", `translate(${x} ${y}) rotate(${-Math.atan2(200 - x, 222 - y) * 180 / Math.PI})`)
+  const said = a < 29 ? "Pinching. You're pointing almost at the mark, and the boat has lost interest." : a < 33 ? "Close. Let her breathe a little." : a <= 36 ? "That's the groove. Nobody speak. Nobody move." : a < 44 ? "Good, but somebody is pointing higher than you." : a < 54 ? "Faster, and losing. It's a strange sport." : "Top speed! Wrong direction."
+  if ($("say").textContent !== said) $("say").textContent = said
+}
+$("helm").addEventListener("input", steer); steer()
+
+// The sign-up list. Paste the address of VMG's own Kit form here. Until then the form stays hidden on the real site.
+const LIST = ""
+const form = document.querySelector("form"), live = location.hostname.endsWith("generalrecall.com")
+if (live && !LIST) form.remove()
+form.addEventListener("submit", async ev => {
+  ev.preventDefault()
+  const ok = $("email").value.trim() && $("email").checkValidity()
+  $("said").textContent = !ok ? "That email doesn't look quite right." : live ? "One moment..." : "This is only a preview, so your email was not saved."
+  if (!ok) return $("email").focus()
+  if (!live) return
+  try {
+    const a = await (await fetch(LIST, {method: "POST", body: new FormData(form), headers: {Accept: "application/json"}})).json()
+    if (a.status !== "success") throw 0
+    $("said").textContent = "You're on the list. Check your email to confirm."
+    form.reset()
+  } catch { $("said").textContent = "That didn't work. Please try again in a minute." }
+})
+</script>
+</body>
+</html>
